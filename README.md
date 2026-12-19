@@ -22,3 +22,36 @@ There are two pricing models:
 - cloud solution costs around 250$
 
 [docs.docker.com/ai/sandboxes](https://docs.docker.com/sandboxes/)
+
+## What did i do to try out docker sandbox:
+I followed the dicumentation: https://docs.docker.com/ai/sandboxes/install/
+
+Windows
+Windows 11
+A 64-bit Intel or AMD processor
+Windows Hypervisor Platform for local sandboxes
+To run local sandboxes, open an elevated PowerShell prompt and turn on Windows Hypervisor Platform:
+
+admin bash:
+``Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All``
+
+
+Install for the current user
+Install sbx using Windows Package Manager:
+
+
+Code copied.
+``winget install -h Docker.sbx``
+WinGet installs the per-user DockerSandboxes.msi package in %LOCALAPPDATA%\DockerSandboxes and adds its bin directory to your user PATH. You can install it without administrator privileges.
+
+Sign in to Docker:
+
+
+``sbx login``
+The command opens a browser for Docker OAuth. See the FAQ for why sign-in is required and how Docker handles your data.
+
+For CI or headless environments without a browser, see Sign in with a personal access token.
+
+After signing in, run your first local sandbox or get started with cloud sandboxes.
+
+Success, in my browser i see the user-login, my old account XXX still seems to be valid
